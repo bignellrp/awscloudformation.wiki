@@ -27,20 +27,25 @@ Currently the only thing that is not supported with CloudFormation is addition o
 
 This must be done manually and can be done from the awscli once the stacks are complete.
 
+```
 aws ec2 create-route --route-table-id $route-table-id --destination-cidr-block 0.0.0.0/0 --gateway-id $tgw-id
+```
 
 The route-table-id and the gateway-id can be found using the following commands:
 
 Two commands for the hub stack to output $route-table-id and $tgw-id
 
+```
 aws cloudformation describe-stacks --stack-name hub-stack --query 'Stacks[0].Outputs[1].OutputValue'
 aws cloudformation describe-stacks --stack-name hub-stack --query 'Stacks[0].Outputs[2].OutputValue'
+```
 
 then two commands to output test1rtb and test2rtb
 
+```
 aws cloudformation describe-stacks --stack-name fortigate-spokes --query 'Stacks[0].Outputs[3].OutputValue'
 aws cloudformation describe-stacks --stack-name fortigate-spokes --query 'Stacks[0].Outputs[0].OutputValue'
-
+```
 
 # Fortigate Egress Next steps
 
