@@ -29,17 +29,23 @@ Currently the only thing that is not supported with CloudFormation is addition o
 
 This must be done manually and can be done from the awscli once the stacks are complete.
 
-```
-aws ec2 create-route --route-table-id $route-table-id --destination-cidr-block 0.0.0.0/0 --gateway-id $tgw-id
-```
+
 
 The route-table-id and the gateway-id can be found using the following commands:
 
-Two commands for the hub stack to output $route-table-id and $tgw-id
+3 commands for the hub stack to output $route-table-id and $tgw-id
 
 ```
 aws cloudformation describe-stacks --stack-name fortigate-egress --query 'Stacks[0].Outputs[1].OutputValue'
 aws cloudformation describe-stacks --stack-name fortigate-egress --query 'Stacks[0].Outputs[2].OutputValue'
+aws cloudformation describe-stacks --stack-name fortigate-egress --query 'Stacks[0].Outputs[4].OutputValue'
+```
+
+Apply to Hub with
+
+```
+aws ec2 create-route --route-table-id $route-table-id --destination-cidr-block 0.0.0.0/0 --gateway-id $tgw-id
+aws ec2 create-route --route-table-id $route-table-id --destination-cidr-block 0.0.0.0/0 --network-interface-id $eni-id
 ```
 
 then two commands to output test1rtb and test2rtb
@@ -47,6 +53,12 @@ then two commands to output test1rtb and test2rtb
 ```
 aws cloudformation describe-stacks --stack-name fortigate-spokes --query 'Stacks[0].Outputs[3].OutputValue'
 aws cloudformation describe-stacks --stack-name fortigate-spokes --query 'Stacks[0].Outputs[0].OutputValue'
+```
+
+Apply to Spokes with
+
+```
+aws ec2 create-route --route-table-id $route-table-id --destination-cidr-block 0.0.0.0/0 --gateway-id $tgw-id
 ```
 
 # Fortigate Egress Next steps
