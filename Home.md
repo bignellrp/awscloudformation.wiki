@@ -38,8 +38,8 @@ The route-table-id and the gateway-id can be found using the following commands:
 Two commands for the hub stack to output $route-table-id and $tgw-id
 
 ```
-aws cloudformation describe-stacks --stack-name hub-stack --query 'Stacks[0].Outputs[1].OutputValue'
-aws cloudformation describe-stacks --stack-name hub-stack --query 'Stacks[0].Outputs[2].OutputValue'
+aws cloudformation describe-stacks --stack-name fortigate-egress --query 'Stacks[0].Outputs[1].OutputValue'
+aws cloudformation describe-stacks --stack-name fortigate-egress --query 'Stacks[0].Outputs[2].OutputValue'
 ```
 
 then two commands to output test1rtb and test2rtb
