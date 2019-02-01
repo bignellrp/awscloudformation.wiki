@@ -15,7 +15,9 @@ The fortigate egress cf script is configured to build a single Fortigate VM for 
 
 ![Fortigate Egress Diagram](https://user-images.githubusercontent.com/3774222/52119268-77a2c900-2610-11e9-92b3-25e86c7971c8.png)
 
-
+```
+aws cloudformation create-stack --stack-name fortigate-egress --template-body file:///tmp/awscloudformation/fortigate-egress.yaml  --parameters ParameterKey=myKeyPair,ParameterValue="example-key"
+```
 
 Currently this script requires manual addition of static routes that point at the private ENI. A default route in a new VPC connected to the same TGW will allow private instances to nat outbound via a central shared firewall.
 
