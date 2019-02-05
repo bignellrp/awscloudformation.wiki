@@ -36,16 +36,16 @@ The route-table-id and the gateway-id can be found using the following commands:
 3 commands for the hub stack to output $route-table-id and $tgw-id
 
 ```
-aws cloudformation describe-stacks --stack-name fortigate-egress --query 'Stacks[0].Outputs[1].OutputValue'
-aws cloudformation describe-stacks --stack-name fortigate-egress --query 'Stacks[0].Outputs[2].OutputValue'
-aws cloudformation describe-stacks --stack-name fortigate-egress --query 'Stacks[0].Outputs[4].OutputValue'
+routetableid=`aws cloudformation describe-stacks --stack-name fortigate-egress --query 'Stacks[0].Outputs[1].OutputValue'`
+eniid=`aws cloudformation describe-stacks --stack-name fortigate-egress --query 'Stacks[0].Outputs[2].OutputValue'`
+tgwid=`aws cloudformation describe-stacks --stack-name fortigate-egress --query 'Stacks[0].Outputs[4].OutputValue'`
 ```
 
 Apply to Hub with
 
 ```
-aws ec2 create-route --route-table-id $route-table-id --destination-cidr-block 0.0.0.0/0 --gateway-id $tgw-id
-aws ec2 create-route --route-table-id $route-table-id --destination-cidr-block 0.0.0.0/0 --network-interface-id $eni-id
+aws ec2 create-route --route-table-id $routetableid --destination-cidr-block 0.0.0.0/0 --gateway-id $tgwid
+aws ec2 create-route --route-table-id $routetableid --destination-cidr-block 0.0.0.0/0 --network-interface-id $eniid
 ```
 
 then two commands to output test1rtb and test2rtb
